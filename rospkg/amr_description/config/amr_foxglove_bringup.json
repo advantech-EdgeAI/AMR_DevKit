@@ -290,7 +290,7 @@
         "poseEstimateThetaDeviation": 0.26179939
       },
       "imageMode": {},
-      "fixedFrame": "amr_base"
+      "fixedFrame": "base_link"
     }
   },
   "globalVariables": {},

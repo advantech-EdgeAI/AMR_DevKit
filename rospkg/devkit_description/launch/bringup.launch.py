@@ -11,7 +11,7 @@ import yaml
 import math
 
 from launch.logging import get_logger
-logger = get_logger('my_launch')
+logger = get_logger('bringup')
 
 # ------------------------
 # Schemas
@@ -64,7 +64,7 @@ def setup_visualization(context, *args, **kwargs):
             package="rviz2",
             executable="rviz2",
             name="rviz2",
-            arguments=["-d", os.path.join(share, "config", "bringup.rviz")],
+            arguments=["-d", os.path.join(share, "config", f"{mode}_bringup.rviz")],
             output="screen",
             condition=IfCondition(LaunchConfiguration("bringup_rviz")),
         ),
@@ -72,7 +72,7 @@ def setup_visualization(context, *args, **kwargs):
             package="rviz2",
             executable="rviz2",
             name="rviz2",
-            arguments=["-d", os.path.join(share, "config", "yolo.rviz")],
+            arguments=["-d", os.path.join(share, "config", f"{mode}_yolo.rviz")],
             output="screen",
             condition=IfCondition(LaunchConfiguration("yolo_rviz")),
         ),
@@ -137,7 +137,7 @@ def setup_sensors(context, *args, **kwargs):
                     package="tf2_ros",
                     executable="static_transform_publisher",
                     name=f"{name}_tf",
-                    arguments=["0", "0", "0", f"{-math.pi/2}", "0", "0", f"{name}_mount", f"{name}_link"],
+                    arguments=["0", "0", "0", "0", "0", "0", f"{name}_mount_Gemini335L", f"{name}_link"],
                 )
             )
 
@@ -184,6 +184,7 @@ def setup_sensors(context, *args, **kwargs):
                         "udp_ip": cfg["udp_ip"],
                         "udp_port": 8089,
                         "frame_id": f"{name}_mount",
+                        "use_sim_time": False,
                     }],
                 )
             )

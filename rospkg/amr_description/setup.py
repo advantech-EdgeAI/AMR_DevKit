@@ -23,6 +23,8 @@ setup(
     description='TODO: Package description',
     license='TODO: License declaration',
     entry_points={
-        'console_scripts': [],
+        'console_scripts': [
+            'odom_broadcaster = amr_description.odom_broadcaster:main',
+        ],
     },
 )

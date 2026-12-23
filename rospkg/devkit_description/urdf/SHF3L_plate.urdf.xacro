@@ -1,13 +1,16 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <xacro:macro name="SHF3L_plate" params="parent_link">
+  <xacro:macro name="SHF3L_plate" params="parent_link use_visual:=true">
     <link name="${parent_link}_SHF3L">
-      <visual>
-        <geometry>
-          <mesh filename="package://devkit_description/meshes/visual/SHF3L_plate.dae"/>
-        </geometry>
-      </visual>
+      <xacro:if value="${use_visual}">
+        <visual>
+          <origin xyz="0 0 0" rpy="0 0 ${M_PI/2}"/>
+          <geometry>
+            <mesh filename="package://devkit_description/meshes/visual/SHF3L_plate.dae"/>
+          </geometry>
+        </visual>
+      </xacro:if>
     </link>
 
     <joint name="${parent_link}_SHF3L_joint" type="fixed">

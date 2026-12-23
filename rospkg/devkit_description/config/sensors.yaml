@@ -12,16 +12,15 @@ rear_upper_window:
 
 rear_lower_window:
   type: "SHF3L"
-  camera_serial: "2-001b"
 
 right_upper_window:
   type: "Gemini335L"
 
 right_lower_window:
-  type: "SHF3L"
+  type: "plain"
 
 left_upper_window:
-  type: "Gemini335L"
+  type: "none"
 
 left_lower_window:
   type: "SHF3L"

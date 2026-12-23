@@ -24,34 +24,34 @@
 
     <!-- Insert sensor based on parameter -->
     <xacro:if value="${sensor == 'Gemini335L'}">
-      <xacro:Gemini335L_plate parent_link="${name}_mount"/>
+      <xacro:Gemini335L_plate parent_link="${name}_mount" use_visual="false"/>
     </xacro:if>
 
     <xacro:if value="${sensor == 'SHF3L'}">
-      <xacro:SHF3L_plate parent_link="${name}_mount"/>
+      <xacro:SHF3L_plate parent_link="${name}_mount" use_visual="false"/>
     </xacro:if>
     
     <xacro:if value="${sensor == 'rplidar'}">
-      <xacro:rplidar parent_link="${name}_mount"/>
+      <xacro:rplidar parent_link="${name}_mount" use_visual="false"/>
     </xacro:if>
 
   </xacro:macro>
 
   <!-- include sensor modules -->
-  <xacro:include filename="$(find amr_description)/urdf/Gemini335L_plate.urdf.xacro"/>
-  <xacro:include filename="$(find amr_description)/urdf/SHF3L_plate.urdf.xacro"/>
-  <xacro:include filename="$(find amr_description)/urdf/rplidar.urdf.xacro"/>
+  <xacro:include filename="$(find devkit_description)/urdf/Gemini335L_plate.urdf.xacro"/>
+  <xacro:include filename="$(find devkit_description)/urdf/SHF3L_plate.urdf.xacro"/>
+  <xacro:include filename="$(find devkit_description)/urdf/rplidar.urdf.xacro"/>
 
   <!-- base link -->
-  <link name="amr_base">
+  <link name="base_link">
     <visual>
-      <origin xyz="0 0 0" rpy="0 0 1.57"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
         <mesh filename="package://amr_description/meshes/visual/amr50.dae" scale="1 1 1"/>
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="0 0 1.57"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
       <geometry>
         <mesh filename="package://amr_description/meshes/visual/amr50.dae" scale="1 1 1"/>
       </geometry>
@@ -64,12 +64,12 @@
   </link>
 
   <!-- define windows -->
-  <xacro:devkit_window name="front_upper_window" sensor="$(arg front_upper_window)" parent_link="amr_base" xyz="0.00 0.2488 0.2781"  rpy="0 0 ${M_PI}"/>
-  <xacro:devkit_window name="front_lower_window" sensor="$(arg front_lower_window)" parent_link="amr_base" xyz="0.00 0.2488 0.2231"  rpy="0 0 ${M_PI}"/>
-  <xacro:devkit_window name="rear_upper_window"  sensor="$(arg rear_upper_window)"  parent_link="amr_base" xyz="0.00 -0.2488 0.2781" rpy="0 0 0"/>
-  <xacro:devkit_window name="rear_lower_window"  sensor="$(arg rear_lower_window)"  parent_link="amr_base" xyz="0.00 -0.2488 0.2231" rpy="0 0 0"/>
-  <xacro:devkit_window name="front_right_corner" sensor="$(arg front_right_corner)" parent_link="amr_base" xyz="0.1652 0.2052 0.3341" rpy="0 0 ${-M_PI*3/4}"/>
-  <!-- <xacro:devkit_window name="front_right_corner" sensor="$(arg front_right_corner)" parent_link="amr_base" xyz="0.1652 0.2052 0.3341" rpy="0 0 ${-M_PI/2}"/> -->
-  <xacro:devkit_window name="rear_left_corner"   sensor="$(arg rear_left_corner)"   parent_link="amr_base" xyz="-0.1652 -0.2052 0.3341" rpy="0 0 ${M_PI/4}"/>
-  <!-- <xacro:devkit_window name="rear_left_corner"   sensor="$(arg rear_left_corner)"   parent_link="amr_base" xyz="-0.1652 -0.2052 0.3341" rpy="0 0 ${M_PI/2}"/> -->
+  <xacro:devkit_window name="front_upper_window" sensor="$(arg front_upper_window)" parent_link="base_link" xyz="0.2488 0.00 0.2781"  rpy="0 0 0"/>
+  <xacro:devkit_window name="front_lower_window" sensor="$(arg front_lower_window)" parent_link="base_link" xyz="0.2488 0.00 0.2231"  rpy="0 0 0"/>
+  <xacro:devkit_window name="rear_upper_window"  sensor="$(arg rear_upper_window)"  parent_link="base_link" xyz="-0.2488 0.00 0.2781" rpy="0 0 ${M_PI}"/>
+  <xacro:devkit_window name="rear_lower_window"  sensor="$(arg rear_lower_window)"  parent_link="base_link" xyz="-0.2488 0.00 0.2231" rpy="0 0 ${M_PI}"/>
+  <xacro:devkit_window name="front_right_corner" sensor="$(arg front_right_corner)" parent_link="base_link" xyz="0.2052 -0.1652 0.3341" rpy="0 0 ${M_PI*3/4}"/>
+  <!-- <xacro:devkit_window name="front_right_corner" sensor="$(arg front_right_corner)" parent_link="base_link" xyz="0.2052 -0.1652 0.3341" rpy="0 0 ${M_PI}"/> -->
+  <xacro:devkit_window name="rear_left_corner"   sensor="$(arg rear_left_corner)"   parent_link="base_link" xyz="-0.2052 0.1652 0.3341" rpy="0 0 ${-M_PI/4}"/>
+  <!-- <xacro:devkit_window name="rear_left_corner"   sensor="$(arg rear_left_corner)"   parent_link="base_link" xyz="-0.2052 0.1652 0.3341" rpy="0 0 0"/> -->
 </robot>

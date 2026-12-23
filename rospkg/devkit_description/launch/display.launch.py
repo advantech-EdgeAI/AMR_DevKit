@@ -73,7 +73,7 @@ def setup_visualization(context, *args, **kwargs):
             package="rviz2",
             executable="rviz2",
             name="rviz2",
-            arguments=["-d", os.path.join(share, "config", "display.rviz")],
+            arguments=["-d", os.path.join(share, "config", f"{mode}_display.rviz")],
             output="screen",
             condition=IfCondition(LaunchConfiguration("display_rviz")),
         ),

@@ -2,13 +2,15 @@
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro">
 
   <xacro:property name="M_PI" value="3.1415926535897931"/>
-  <xacro:macro name="rplidar" params="parent_link">
+  <xacro:macro name="rplidar" params="parent_link use_visual:=true">
     <link name="${parent_link}_rplidar">
-      <visual>
-        <geometry>
-          <mesh filename="package://devkit_description/meshes/visual/rplidar.dae"/>
-        </geometry>
-      </visual>
+      <xacro:if value="${use_visual}">
+        <visual>
+          <geometry>
+            <mesh filename="package://devkit_description/meshes/visual/rplidar.dae"/>
+          </geometry>
+        </visual>
+      </xacro:if>
     </link>
 
     <joint name="${parent_link}_rplidar_joint" type="fixed">

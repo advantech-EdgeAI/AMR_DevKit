@@ -1,7 +1,18 @@
+import os
 from glob import glob
 from setuptools import find_packages, setup
 
 package_name = 'sensor_launch'
+
+# Protected sources live in <repo>/release (Cython-compiled to .so for public release).
+# Generate an env hook that puts that directory on PYTHONPATH at `source install/setup.bash`,
+# so new files dropped into release/ are importable without listing them anywhere.
+here = os.path.dirname(os.path.realpath(__file__))
+release_dir = os.path.realpath(os.path.join(here, '..', '..', 'release'))
+release_hook = os.path.join(here, 'hook', 'release_path.dsv')
+os.makedirs(os.path.dirname(release_hook), exist_ok=True)
+with open(release_hook, 'w') as f:
+    f.write('prepend-non-duplicate-if-exists;PYTHONPATH;' + release_dir + '\n')
 
 setup(
     name=package_name,
@@ -15,7 +26,8 @@ setup(
             ['resource/' + package_name]),
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
-        ('share/' + package_name + '/config', glob('config/*'))
+        ('share/' + package_name + '/config', glob('config/*')),
+        ('share/' + package_name + '/environment', [os.path.relpath(release_hook)])
     ],
     install_requires=['setuptools'],
     zip_safe=True,
